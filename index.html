@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Learning Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .progress-bar { transition: width 0.5s ease-in-out; }
+        .fade-in { animation: fadeIn 0.6s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .pulse-dot { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl font-bold">Adaptive Learning Platform</h1>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button onclick="showSection('dashboard')" class="nav-btn hover:text-purple-200 transition-colors">Dashboard</button>
+                    <button onclick="showSection('documents')" class="nav-btn hover:text-purple-200 transition-colors">Documents</button>
+                    <button onclick="showSection('assessments')" class="nav-btn hover:text-purple-200 transition-colors">Assessments</button>
+                    <button onclick="showSection('analytics')" class="nav-btn hover:text-purple-200 transition-colors">Analytics</button>
+                    <div class="w-8 h-8 bg-purple-300 rounded-full flex items-center justify-center">
+                        <span class="text-sm font-semibold text-purple-800">JS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section fade-in">
+            <!-- Welcome Header -->
+            <div class="bg-white rounded-xl shadow-sm p-8 mb-8 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-2">Welcome back, John! 👋</h2>
+                        <p class="text-gray-600">Your personalized learning journey continues. Here's your progress overview.</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-purple-600">85%</div>
+                        <div class="text-sm text-gray-500">Overall Progress</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                                <path fill-rule="evenodd" d="M4 5a2 2 0 012-2v1a1 1 0 001 1h6a1 1 0 001-1V3a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z"/>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-2xl font-bold text-gray-900">24</div>
+                            <div class="text-sm text-gray-500">Documents Processed</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-2xl font-bold text-gray-900">18</div>
+                            <div class="text-sm text-gray-500">Assessments Completed</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/>
+                                <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-2xl font-bold text-gray-900">92%</div>
+                            <div class="text-sm text-gray-500">Average Score</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-2xl font-bold text-gray-900">47h</div>
+                            <div class="text-sm text-gray-500">Study Time</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Recommendations -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 ml-3">AI Study Recommendations</h3>
+                        <div class="ml-2 pulse-dot w-2 h-2 bg-green-400 rounded-full"></div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                            <div class="font-medium text-blue-900">Focus on Data Structures</div>
+                            <div class="text-sm text-blue-700 mt-1">Your performance in algorithms is strong, but data structures need attention. Recommended: 2 hours this week.</div>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+                            <div class="font-medium text-green-900">Review Machine Learning Basics</div>
+                            <div class="text-sm text-green-700 mt-1">Perfect time to reinforce your ML foundations before moving to advanced topics.</div>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-lg border-l-4 border-purple-400">
+                            <div class="font-medium text-purple-900">Practice SQL Queries</div>
+                            <div class="text-sm text-purple-700 mt-1">Your database knowledge is improving. Try 15 minutes of daily practice.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Learning Progress</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600">Computer Science Fundamentals</span>
+                                <span class="text-gray-900 font-medium">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full progress-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600">Machine Learning</span>
+                                <span class="text-gray-900 font-medium">72%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-600 h-2 rounded-full progress-bar" style="width: 72%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600">Database Systems</span>
+                                <span class="text-gray-900 font-medium">68%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-purple-600 h-2 rounded-full progress-bar" style="width: 68%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600">Web Development</span>
+                                <span class="text-gray-900 font-medium">91%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-orange-600 h-2 rounded-full progress-bar" style="width: 91%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documents Section -->
+        <div id="documents" class="section hidden">
+            <div class="bg-white rounded-xl shadow-sm p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Document Processing Center</h2>
+                
+                <!-- Upload Area -->
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center mb-8 hover:border-purple-400 transition-colors">
+                    <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Upload Study Materials</h3>
+                    <p class="text-gray-500 mb-4">Drag and drop your PDFs, documents, or images here</p>
+                    <input type="file" id="fileInput" class="hidden" multiple accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg">
+                    <button onclick="document.getElementById('fileInput').click()" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                        Choose Files
+                    </button>
+                </div>
+
+                <!-- Processed Documents -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="documentsList">
+                    <div class="bg-gray-50 rounded-lg p-4 card-hover">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/>
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <div class="font-medium text-gray-900">Machine Learning Basics.pdf</div>
+                                <div class="text-sm text-gray-500">Processed • 2.4 MB</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">✓ Analyzed</span>
+                            <button onclick="viewDocument('ml-basics')" class="text-purple-600 hover:text-purple-800 text-sm font-medium">View</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4 card-hover">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/>
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <div class="font-medium text-gray-900">Data Structures Notes.docx</div>
+                                <div class="text-sm text-gray-500">Processed • 1.8 MB</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">✓ Analyzed</span>
+                            <button onclick="viewDocument('data-structures')" class="text-purple-600 hover:text-purple-800 text-sm font-medium">View</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4 card-hover">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/>
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <div class="font-medium text-gray-900">Database Concepts.pdf</div>
+                                <div class="text-sm text-gray-500">Processing • 3.1 MB</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">⏳ Processing</span>
+                            <div class="w-16 bg-gray-200 rounded-full h-1">
+                                <div class="bg-yellow-600 h-1 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assessments Section -->
+        <div id="assessments" class="section hidden">
+            <div class="bg-white rounded-xl shadow-sm p-8 mb-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Automated Assessment Generation</h2>
+                    <button onclick="generateAssessment()" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                        Generate New Assessment
+                    </button>
+                </div>
+
+                <!-- Assessment Options -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Quick Quiz</h3>
+                        <p class="text-sm text-gray-600 mb-4">5-10 questions based on recent study materials</p>
+                        <button onclick="startQuiz('quick')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">Start Quiz</button>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Comprehensive Test</h3>
+                        <p class="text-sm text-gray-600 mb-4">20-30 questions covering multiple topics</p>
+                        <button onclick="startQuiz('comprehensive')" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors">Start Test</button>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Adaptive Assessment</h3>
+                        <p class="text-sm text-gray-600 mb-4">AI-powered questions that adapt to your level</p>
+                        <button onclick="startQuiz('adaptive')" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition-colors">Start Adaptive</button>
+                    </div>
+                </div>
+
+                <!-- Recent Assessments -->
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Assessments</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-medium text-gray-900">Machine Learning Quiz</div>
+                                <div class="text-sm text-gray-500">Completed 2 hours ago • 15 questions</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-green-600">92%</div>
+                            <button onclick="viewResults('ml-quiz')" class="text-sm text-purple-600 hover:text-purple-800">View Results</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-medium text-gray-900">Data Structures Test</div>
+                                <div class="text-sm text-gray-500">Completed yesterday • 25 questions</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-blue-600">87%</div>
+                            <button onclick="viewResults('ds-test')" class="text-sm text-purple-600 hover:text-purple-800">View Results</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Interface (Hidden by default) -->
+            <div id="quizInterface" class="bg-white rounded-xl shadow-sm p-8 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900">Machine Learning Quiz</h3>
+                    <div class="text-sm text-gray-500">Question <span id="currentQ">1</span> of <span id="totalQ">10</span></div>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                        <div id="quizProgress" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="text-lg font-medium text-gray-900 mb-4" id="questionText">What is the primary goal of supervised learning?</h4>
+                    <div class="space-y-3" id="answerOptions">
+                        <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="answer" value="a" class="mr-3">
+                            <span>To find patterns in unlabeled data</span>
+                        </label>
+                        <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="answer" value="b" class="mr-3">
+                            <span>To learn from labeled training data to make predictions</span>
+                        </label>
+                        <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="answer" value="c" class="mr-3">
+                            <span>To reduce the dimensionality of data</span>
+                        </label>
+                        <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="answer" value="d" class="mr-3">
+                            <span>To cluster similar data points together</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex justify-between">
+                    <button onclick="previousQuestion()" class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">Previous</button>
+                    <button onclick="nextQuestion()" class="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div id="analytics" class="section hidden">
+            <div class="bg-white rounded-xl shadow-sm p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Learning Analytics Dashboard</h2>
+                
+                <!-- Performance Overview -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Performance Trends</h3>
+                        <canvas id="performanceChart" width="400" height="200"></canvas>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Subject Distribution</h3>
+                        <canvas id="subjectChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Detailed Analytics -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl p-6 text-white">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-semibold">Study Streak</h4>
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z"/>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold mb-2">12 Days</div>
+                        <div class="text-blue-100">Keep it up! 🔥</div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-xl p-6 text-white">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-semibold">Weekly Goal</h4>
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold mb-2">85%</div>
+                        <div class="text-green-100">17/20 hours completed</div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl p-6 text-white">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-semibold">Improvement</h4>
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z"/>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold mb-2">+15%</div>
+                        <div class="text-purple-100">From last month</div>
+                    </div>
+                </div>
+
+                <!-- Study Patterns -->
+                <div class="mt-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Study Patterns & Insights</h3>
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-3">Peak Performance Hours</h4>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-gray-600">Morning (9-11 AM)</span>
+                                        <div class="flex items-center">
+                                            <div class="w-20 bg-gray-200 rounded-full h-2 mr-2">
+                                                <div class="bg-green-500 h-2 rounded-full" style="width: 95%"></div>
+                                            </div>
+                                            <span class="text-sm font-medium">95%</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-gray-600">Afternoon (2-4 PM)</span>
+                                        <div class="flex items-center">
+                                            <div class="w-20 bg-gray-200 rounded-full h-2 mr-2">
+                                                <div class="bg-blue-500 h-2 rounded-full" style="width: 78%"></div>
+                                            </div>
+                                            <span class="text-sm font-medium">78%</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-gray-600">Evening (7-9 PM)</span>
+                                        <div class="flex items-center">
+                                            <div class="w-20 bg-gray-200 rounded-full h-2 mr-2">
+                                                <div class="bg-orange-500 h-2 rounded-full" style="width: 65%"></div>
+                                            </div>
+                                            <span class="text-sm font-medium">65%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-3">Learning Preferences</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
+                                        <span class="text-sm text-gray-600">Visual learning: 45%</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                                        <span class="text-sm text-gray-600">Practice-based: 35%</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 bg-purple-500 rounded-full mr-3"></div>
+                                        <span class="text-sm text-gray-600">Reading: 20%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentSection = 'dashboard';
+        let currentQuestionIndex = 0;
+        let quizData = [];
+        let userAnswers = [];
+
+        // Navigation
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(section).classList.remove('hidden');
+            document.getElementById(section).classList.add('fade-in');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('text-purple-200'));
+            event.target.classList.add('text-purple-200');
+            
+            currentSection = section;
+            
+            // Initialize section-specific content
+            if (section === 'analytics') {
+                setTimeout(initializeCharts, 100);
+            }
+        }
+
+        // File upload handling
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const files = e.target.files;
+            for (let file of files) {
+                processDocument(file);
+            }
+        });
+
+        function processDocument(file) {
+            // Simulate document processing
+            const documentsList = document.getElementById('documentsList');
+            const docElement = document.createElement('div');
+            docElement.className = 'bg-gray-50 rounded-lg p-4 card-hover';
+            
+            const fileType = file.type.includes('pdf') ? 'red' : file.type.includes('image') ? 'green' : 'blue';
+            
+            docElement.innerHTML = `
+                <div class="flex items-center mb-3">
+                    <div class="w-10 h-10 bg-${fileType}-100 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-${fileType}-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <div class="font-medium text-gray-900">${file.name}</div>
+                        <div class="text-sm text-gray-500">Processing • ${(file.size / 1024 / 1024).toFixed(1)} MB</div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">⏳ Processing</span>
+                    <div class="w-16 bg-gray-200 rounded-full h-1">
+                        <div class="bg-yellow-600 h-1 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                </div>
+            `;
+            
+            documentsList.appendChild(docElement);
+            
+            // Simulate processing progress
+            const progressBar = docElement.querySelector('.bg-yellow-600');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    // Update to completed state
+                    setTimeout(() => {
+                        docElement.querySelector('.bg-yellow-100').className = 'text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full';
+                        docElement.querySelector('.bg-yellow-100').textContent = '✓ Analyzed';
+                        docElement.querySelector('.w-16').innerHTML = '<button class="text-purple-600 hover:text-purple-800 text-sm font-medium">View</button>';
+                    }, 500);
+                }
+                progressBar.style.width = progress + '%';
+            }, 200);
+        }
+
+        // Assessment functions
+        function generateAssessment() {
+            alert('🤖 AI is generating a personalized assessment based on your recent study materials and performance patterns. This will be ready in a few moments!');
+        }
+
+        function startQuiz(type) {
+            // Sample quiz data
+            quizData = [
+                {
+                    question: "What is the primary goal of supervised learning?",
+                    options: [
+                        "To find patterns in unlabeled data",
+                        "To learn from labeled training data to make predictions",
+                        "To reduce the dimensionality of data",
+                        "To cluster similar data points together"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "Which algorithm is commonly used for classification tasks?",
+                    options: [
+                        "K-means clustering",
+                        "Principal Component Analysis",
+                        "Random Forest",
+                        "DBSCAN"
+                    ],
+                    correct: 2
+                }
+            ];
+            
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            
+            document.getElementById('assessments').querySelector('.bg-white').classList.add('hidden');
+            document.getElementById('quizInterface').classList.remove('hidden');
+            
+            updateQuizInterface();
+        }
+
+        function updateQuizInterface() {
+            const current = quizData[currentQuestionIndex];
+            document.getElementById('currentQ').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQ').textContent = quizData.length;
+            document.getElementById('questionText').textContent = current.question;
+            
+            const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById('quizProgress').style.width = progress + '%';
+            
+            const optionsContainer = document.getElementById('answerOptions');
+            optionsContainer.innerHTML = '';
+            
+            current.options.forEach((option, index) => {
+                const label = document.createElement('label');
+                label.className = 'flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer';
+                label.innerHTML = `
+                    <input type="radio" name="answer" value="${index}" class="mr-3">
+                    <span>${option}</span>
+                `;
+                optionsContainer.appendChild(label);
+            });
+        }
+
+        function nextQuestion() {
+            const selected = document.querySelector('input[name="answer"]:checked');
+            if (selected) {
+                userAnswers[currentQuestionIndex] = parseInt(selected.value);
+                
+                if (currentQuestionIndex < quizData.length - 1) {
+                    currentQuestionIndex++;
+                    updateQuizInterface();
+                } else {
+                    finishQuiz();
+                }
+            } else {
+                alert('Please select an answer before proceeding.');
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                updateQuizInterface();
+                
+                // Restore previous answer if exists
+                if (userAnswers[currentQuestionIndex] !== undefined) {
+                    const radio = document.querySelector(`input[name="answer"][value="${userAnswers[currentQuestionIndex]}"]`);
+                    if (radio) radio.checked = true;
+                }
+            }
+        }
+
+        function finishQuiz() {
+            let correct = 0;
+            quizData.forEach((q, index) => {
+                if (userAnswers[index] === q.correct) correct++;
+            });
+            
+            const score = Math.round((correct / quizData.length) * 100);
+            alert(`🎉 Quiz completed! Your score: ${score}% (${correct}/${quizData.length} correct)`);
+            
+            // Return to assessments view
+            document.getElementById('quizInterface').classList.add('hidden');
+            document.getElementById('assessments').querySelector('.bg-white').classList.remove('hidden');
+        }
+
+        function viewDocument(docId) {
+            alert(`📄 Opening document viewer for ${docId}. Here you would see the processed content, key concepts extracted, and AI-generated study notes.`);
+        }
+
+        function viewResults(testId) {
+            alert(`📊 Viewing detailed results for ${testId}. This would show question-by-question analysis, areas for improvement, and personalized recommendations.`);
+        }
+
+        // Analytics charts
+        function initializeCharts() {
+            // Performance trend chart
+            const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(performanceCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+                    datasets: [{
+                        label: 'Average Score',
+                        data: [75, 78, 82, 85, 88, 92],
+                        borderColor: '#8B5CF6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // Subject distribution chart
+            const subjectCtx = document.getElementById('subjectChart').getContext('2d');
+            new Chart(subjectCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Computer Science', 'Machine Learning', 'Database Systems', 'Web Development'],
+                    datasets: [{
+                        data: [30, 25, 20, 25],
+                        backgroundColor: [
+                            '#3B82F6',
+                            '#10B981',
+                            '#8B5CF6',
+                            '#F59E0B'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize dashboard on load
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('dashboard');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e5f77582bc9f4a',t:'MTc1Nzc0ODkxNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
